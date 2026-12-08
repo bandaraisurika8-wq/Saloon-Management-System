@@ -1,0 +1,2941 @@
+/* =========================================
+   01. GOOGLE FONTS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+
+/* =========================================
+   02. GLOBAL STYLES
+========================================= */
+
+:root {
+    --gold: #e5c477;
+    --muted: #c5bdb0;
+    --bg: #090909;
+    --line: #574725;
+
+    --gradient: linear-gradient(
+        115deg,
+        #a87928,
+        #ffe5a0 48%,
+        #b78a36
+    );
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 130px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: #fff9ed;
+    font: 15px/1.7 Montserrat, Arial, sans-serif;
+    isolation: isolate;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+h1,
+h2,
+h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    line-height: 1.12;
+    margin: 0;
+}
+
+h2 {
+    font-size: clamp(40px, 5vw, 76px);
+}
+
+h3 {
+    font-size: 32px;
+}
+
+em {
+    color: var(--gold);
+}
+
+p {
+    color: var(--muted);
+}
+
+
+/* =========================================
+   03. NAVIGATION BAR
+========================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+    padding: 12px 5%;
+
+    background: #090909f5;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--line);
+
+    backdrop-filter: blur(12px);
+}
+
+.brand img {
+    width: 155px;
+    display: block;
+    background: transparent;
+}
+
+nav,
+.header-actions,
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+nav a {
+    color: var(--gold);
+    font-size: 13px;
+    position: relative;
+    transition: color 0.3s;
+}
+
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+#menu {
+    display: none;
+}
+
+
+/* =========================================
+   04. BUTTONS
+========================================= */
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--gradient);
+    color: #171007;
+
+    padding: 12px 20px;
+    border: 1px solid var(--gold);
+
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+
+    cursor: pointer;
+
+    transition:
+        box-shadow 0.3s,
+        transform 0.3s;
+}
+
+.button:hover {
+    box-shadow: 0 0 25px #e5c47755;
+    transform: translateY(-2px);
+}
+
+.outline {
+    background: transparent;
+    color: var(--gold);
+}
+
+
+/* =========================================
+   05. LANGUAGE SWITCHER
+========================================= */
+
+.languages {
+    display: flex;
+    border: 1px solid var(--gold);
+}
+
+.languages button,
+#menu {
+    background: #111;
+    color: var(--gold);
+    border: 0;
+    padding: 9px 12px;
+    cursor: pointer;
+}
+
+.languages button[aria-pressed="true"] {
+    background: var(--gradient);
+    color: #111;
+}
+
+#si {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+}
+
+
+/* =========================================
+   06. HERO SECTION
+========================================= */
+
+.hero {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: minmax(0, 55%) minmax(0, 45%);
+
+    min-height: 650px;
+    align-items: center;
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at 70% 40%,
+        #392611,
+        #090909 70%
+    );
+}
+
+.hero-copy {
+    position: relative;
+    min-width: 0;
+    padding: 75px 8% 120px 10%;
+    z-index: 2;
+}
+
+.hero h2 {
+    font-size: clamp(40px, 4.8vw, 80px);
+    line-height: 1.15;
+    margin: 20px 0;
+    overflow-wrap: break-word;
+}
+
+.hero-copy p {
+    max-width: 470px;
+    line-height: 1.8;
+}
+
+.actions {
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.hero-photo {
+    position: absolute;
+    inset: 0 0 0 55%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #090909,
+            transparent 65%
+        ),
+        url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1400&q=85')
+        center / cover;
+
+    opacity: 0.85;
+}
+
+.wave {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 85px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+
+/* =========================================
+   07. GENERAL SECTIONS
+========================================= */
+
+.section {
+    max-width: 1500px;
+    margin: auto;
+    padding: 85px 7%;
+}
+
+.section h2 {
+    margin-top: 12px;
+}
+
+.about,
+.heading,
+.contact {
+    text-align: center;
+}
+
+.about p {
+    max-width: 720px;
+    margin: 25px auto;
+}
+
+.about,
+.contact {
+    background: radial-gradient(
+        ellipse,
+        #b98a2717,
+        transparent 65%
+    );
+}
+
+.ornament {
+    display: block;
+    font-size: 55px;
+    color: var(--gold);
+    text-shadow: 0 0 20px #d4af37;
+    animation: ornament-glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes ornament-glow {
+    to {
+        transform: scale(1.12);
+        text-shadow: 0 0 30px #d4af37;
+    }
+}
+
+.heading {
+    margin-bottom: 42px;
+}
+
+#services {
+    background:
+        radial-gradient(
+            ellipse at 10% 20%,
+            #b98a2710,
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 75%,
+            #b98a2710,
+            transparent 45%
+        );
+}
+
+
+/* =========================================
+   08. SERVICE CARDS
+========================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.service {
+    display: flex;
+    flex-direction: column;
+
+    border: 1px solid var(--line);
+
+    background: linear-gradient(
+        145deg,
+        #1c1811,
+        #0c0c0c
+    );
+
+    overflow: hidden;
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s,
+        border-color 0.3s;
+}
+
+.service:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 30px #d4af3730;
+    border-color: var(--gold);
+}
+
+.service-photo {
+    height: 260px;
+
+    background-image:
+        linear-gradient(
+            0deg,
+            #09090944,
+            transparent
+        ),
+        var(--photo, none),
+        radial-gradient(
+            ellipse,
+            #5b4320,
+            #111
+        );
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: grid;
+    place-items: center;
+
+    transition: filter 0.5s ease;
+}
+
+.service:hover .service-photo {
+    filter: brightness(1.12);
+}
+
+.service-photo span {
+    font-size: 65px;
+    color: var(--gold);
+    text-shadow: 0 0 25px #d4af3760;
+}
+
+/* Individual Hair Photograph Positions */
+
+.service[data-service="Hair Perming"] .service-photo {
+    background-position: center 48%;
+}
+
+.service[data-service="Hair Straightening"] .service-photo {
+    background-position: center;
+}
+
+.service-body {
+    padding: 25px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    min-height: 220px;
+}
+
+.service strong {
+    color: var(--gold);
+    margin-top: 12px;
+}
+
+.service p {
+    font-size: 13px;
+}
+
+.service-link {
+    color: var(--gold);
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 13px;
+}
+
+.service-link:hover {
+    color: white;
+}
+
+
+/* =========================================
+   09. APPOINTMENT BOOKING
+========================================= */
+
+.booking {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+
+    border-block: 1px solid var(--line);
+
+    background: radial-gradient(
+        ellipse at left,
+        #2b2010,
+        #0b0b0b 65%
+    );
+}
+
+form {
+    display: grid;
+    gap: 15px;
+
+    padding: 25px;
+    min-width: 0;
+
+    border: 1px solid var(--line);
+    background: #101010;
+}
+
+label {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--gold);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+
+    background: #191919;
+    color: white;
+
+    border: 1px solid #685633;
+    border-radius: 0;
+
+    padding: 12px;
+
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 12px #d4af3720;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.notice {
+    border-left: 2px solid var(--gold);
+    padding-left: 12px;
+    font-size: 13px;
+}
+
+#result {
+    overflow-wrap: anywhere;
+    margin: 0;
+    color: var(--gold);
+}
+
+
+/* =========================================
+   10. CONTACT SECTION
+========================================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.contact-grid > div {
+    border: 1px solid var(--line);
+    padding: 30px 20px;
+    background: #11111180;
+
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.contact-grid > div:hover {
+    border-color: var(--gold);
+    box-shadow: 0 0 25px #d4af3720;
+}
+
+.contact-grid h3 {
+    font-size: 28px;
+}
+
+.contact-icon {
+    font-size: 38px;
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+footer {
+    text-align: center;
+    border-top: 1px solid var(--line);
+    padding: 40px;
+}
+
+footer img {
+    display: block;
+    width: 155px;
+    margin: auto;
+}
+
+footer a {
+    display: block;
+    color: var(--gold);
+    margin: 15px;
+}
+
+
+/* =========================================
+   12. MAGICAL INTRODUCTION
+========================================= */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+
+    display: grid;
+    place-items: center;
+
+    background: radial-gradient(
+        ellipse,
+        #2b1c09,
+        #050505 65%
+    );
+
+    text-align: center;
+    overflow: hidden;
+}
+
+.intro-title {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+
+    animation: appear 1.7s both;
+}
+
+.intro-title h1 {
+    font-size: clamp(60px, 12vw, 150px);
+
+    background: linear-gradient(
+        110deg,
+        #9b6b20,
+        #ffe8a2,
+        #b68b3c,
+        #fff4c4,
+        #9b6b20
+    );
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    filter: drop-shadow(0 0 18px #c9953b66);
+
+    animation: shine 3s linear infinite;
+}
+
+.intro small {
+    color: var(--gold);
+    letter-spacing: 5px;
+}
+
+#skip {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    z-index: 3;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes shine {
+
+    to {
+        background-position: 250% center;
+    }
+}
+
+
+/* =========================================
+   13. FLOATING GOLDEN STARS
+========================================= */
+
+.magic-sky {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 4;
+
+    overflow: hidden;
+}
+
+.magic-star {
+    position: absolute;
+
+    left: var(--x);
+    top: var(--y);
+
+    color: #ffe3a0;
+    font-size: var(--s);
+
+    animation:
+        drift var(--t) ease-in-out infinite alternate;
+
+    animation-delay: var(--d);
+
+    text-shadow: 0 0 8px #e5b94d;
+}
+
+@keyframes drift {
+
+    from {
+        transform: translateY(20px);
+        opacity: 0.12;
+    }
+
+    to {
+        transform: translateY(-65px);
+        opacity: 0.8;
+    }
+}
+
+
+/* =========================================
+   14. MAGICAL SCROLL ANIMATION
+========================================= */
+
+.reveal {
+    opacity: 0;
+    translate: 0 24px;
+
+    transition:
+        opacity 0.85s ease,
+        translate 0.85s ease;
+}
+
+.reveal.visible,
+.reveal:focus-within {
+    opacity: 1;
+    translate: 0 0;
+}
+
+.section h2 em {
+    background: linear-gradient(
+        110deg,
+        #c49a49 15%,
+        #fff0bd 45%,
+        #d4ad59 65%,
+        #c49a49 85%
+    );
+
+    background-size: 220% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation: gold-glimmer 9s linear infinite;
+}
+
+@keyframes gold-glimmer {
+
+    to {
+        background-position: 220% center;
+    }
+}
+
+.magic-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: var(--gradient);
+    box-shadow: 0 0 10px #d4af37;
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    z-index: 20;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   15. SINHALA LANGUAGE STYLES
+========================================= */
+
+html[lang="si"] body,
+html[lang="si"] h2,
+html[lang="si"] h3 {
+    font-family: 'Noto Sans Sinhala', sans-serif;
+    line-height: 1.6;
+}
+
+html[lang="si"] .hero h2 {
+    font-size: clamp(28px, 3.5vw, 52px);
+}
+
+html[lang="si"] .section h2 {
+    font-size: clamp(28px, 3.5vw, 50px);
+}
+
+html[lang="si"] h3 {
+    font-size: 23px;
+}
+
+html[lang="si"] .eyebrow {
+    letter-spacing: 0;
+}
+
+html[lang="si"] em {
+    font-style: normal;
+}
+
+
+/* =========================================
+   16. TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    header {
+        flex-wrap: wrap;
+    }
+
+    #menu {
+        display: block;
+    }
+
+    nav {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        background: #111;
+        padding: 20px;
+
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-photo {
+        inset: 0;
+        opacity: 0.25;
+    }
+
+    .hero-copy {
+        padding: 75px 7% 120px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   17. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 520px) {
+
+    header {
+        padding: 10px 4%;
+    }
+
+    .brand img {
+        width: 120px;
+    }
+
+    .header-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .cards,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 55px 5%;
+    }
+
+    .hero {
+        min-height: 580px;
+    }
+
+    .hero h2 {
+        font-size: 44px;
+    }
+
+    .hero-copy {
+        padding: 65px 6% 110px;
+    }
+
+    .service-photo {
+        height: 250px;
+    }
+
+    form {
+        padding: 16px;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+    }
+
+    html[lang="si"] .hero h2 {
+        font-size: 30px;
+    }
+}
+
+
+/* =========================================
+   18. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .magic-sky,
+    .magic-progress {
+        display: none;
+    }
+
+    .reveal {
+        opacity: 1;
+        translate: none;
+    }
+
+    .section h2 em {
+        background: none;
+        color: var(--gold);
+    }
+}
+/* ======================================
+   MAGICAL INTRO BACKGROUND IMAGE
+======================================= */
+
+.intro-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.intro-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    animation: backgroundZoom 5s ease-out forwards;
+}
+
+/* Dark Transparent Overlay */
+
+.intro-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 1;
+}
+
+/* Floating Golden Stars */
+
+.intro .stars {
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Salon Title */
+
+.intro-title {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+
+.intro-title h1 {
+    filter: drop-shadow(0 0 25px #d4af3770);
+}
+
+/* Skip Button */
+
+#skip {
+    z-index: 4;
+}
+
+/* Background Animation */
+
+@keyframes backgroundZoom {
+    from {
+        transform: scale(1.12);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+/* ==========================================
+   LUXURY MAGICAL SALON TITLE
+========================================== */
+
+.intro-title {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    padding: 30px;
+}
+
+/* Salon Shyami Name */
+
+.intro-title h1 {
+
+    font-family: 'Great Vibes', cursive;
+
+    font-size: clamp(75px, 13vw, 190px);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    letter-spacing: 2px;
+
+    margin: 15px 0;
+
+    /* Luxury Golden Gradient */
+
+    background: linear-gradient(
+        110deg,
+        #c99b36,
+        #fff8dc,
+        #ffe29a,
+        #d4af37,
+        #fff5c4
+    );
+
+    background-size: 250% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    /* Magical Golden Glow */
+
+    filter:
+        drop-shadow(0 3px 5px #000)
+        drop-shadow(0 0 15px #d4af3780)
+        drop-shadow(0 0 35px #d4af3740);
+
+    animation: luxuryGoldShine 3s linear infinite;
+}
+
+
+/* Golden Shining Animation */
+
+@keyframes luxuryGoldShine {
+
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 250% center;
+    }
+
+}
+
+
+/* Top Small Heading */
+
+.intro-title small {
+
+    color: #ffe5a0;
+
+    font-size: 14px;
+
+    letter-spacing: 7px;
+
+    text-shadow: 0 0 12px #d4af37;
+
+}
+
+
+/* Beauty Style Confidence */
+
+.intro-title p {
+
+    color: #fff4dc;
+
+    font-size: 18px;
+
+    letter-spacing: 4px;
+
+    text-shadow: 0 2px 10px #000;
+
+}
+/* ==========================================
+   CINEMATIC DARK BACKGROUND OVERLAY
+========================================== */
+
+.intro-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.65) 35%,
+        rgba(0, 0, 0, 0.35) 70%,
+        rgba(0, 0, 0, 0.25) 100%
+    );
+
+    z-index: 1;
+
+}
+
+
+/* Keep Background Image Visible */
+
+.intro-background img {
+
+    filter: brightness(0.85);
+
+}
+
+
+/* Mobile Responsive Title */
+
+@media (max-width: 768px) {
+
+    .intro-title h1 {
+
+        font-size: clamp(48px, 13vw, 95px);
+
+        letter-spacing: 0;
+
+    }
+
+    .intro-title small {
+
+        font-size: 10px;
+
+        letter-spacing: 4px;
+
+    }
+
+    .intro-title p {
+
+        font-size: 12px;
+
+        letter-spacing: 2px;
+
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .intro-title h1 {
+        animation: none;
+    }
+
+}
+/* ==========================================
+   LUXURY SKIP INTRODUCTION BUTTON
+========================================== */
+
+.intro #skip {
+
+    position: absolute;
+
+    bottom: 30px;
+    right: 30px;
+
+    z-index: 10;
+
+    /* Luxury gold background */
+
+    background: linear-gradient(
+        135deg,
+        #a87928,
+        #ffe5a0,
+        #b78a36
+    );
+
+    color: #171007;
+
+    /* Button typography */
+
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    /* Button shape */
+
+    padding: 15px 25px;
+
+    border: 1px solid #e5c477;
+    border-radius: 5px;
+
+    cursor: pointer;
+
+    /* Soft golden glow */
+
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+
+/* Golden hover effect */
+
+.intro #skip:hover {
+
+    background: linear-gradient(
+        135deg,
+        #d4af37,
+        #fff4cc,
+        #e5c477
+    );
+
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.7);
+
+    transform: translateY(-3px);
+}
+
+
+/* Button click effect */
+
+.intro #skip:active {
+
+    transform: scale(0.96);
+
+}
+
+
+/* Keyboard accessibility */
+
+.intro #skip:focus-visible {
+
+    outline: 2px solid #fff4cc;
+    outline-offset: 5px;
+
+}
+
+
+/* Mobile responsive button */
+
+@media (max-width: 768px) {
+
+    .intro #skip {
+
+        bottom: 20px;
+        right: 20px;
+
+        font-size: 11px;
+        padding: 12px 18px;
+
+    }
+
+}
+/* ==========================================
+   MAGICAL INTRO TO HOME TRANSITION
+========================================== */
+
+.intro.active {
+    animation: none;
+}
+
+/* Introduction disappearing effect */
+
+.intro.active.magic-exit {
+    animation: magicalExit 1.2s ease-in-out forwards;
+    pointer-events: none;
+}
+
+/* Salon name disappearing */
+
+.intro.magic-exit .intro-title {
+    animation: titleDisappear 0.9s ease-in-out forwards;
+}
+
+/* Golden flash */
+
+.magic-flash {
+    position: fixed;
+    inset: 0;
+
+    background: radial-gradient(
+        ellipse at center,
+        #fff5d5,
+        #d4af3766,
+        transparent 75%
+    );
+
+    z-index: 9999;
+    pointer-events: none;
+
+    animation: goldenFlash 1.2s ease-in-out forwards;
+}
+
+/* Magical golden particles */
+
+.transition-particle {
+    position: fixed;
+
+    left: 50%;
+    top: 50%;
+
+    color: #ffe5a0;
+
+    text-shadow:
+        0 0 10px #d4af37,
+        0 0 20px #ffe5a0;
+
+    z-index: 10000;
+    pointer-events: none;
+
+    animation: sparkleBurst 1.2s ease-out forwards;
+}
+
+/* Introduction fade animation */
+
+@keyframes magicalExit {
+
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.08);
+        visibility: hidden;
+    }
+}
+
+/* Salon title animation */
+
+@keyframes titleDisappear {
+
+    0% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.15);
+        filter: blur(8px);
+    }
+}
+
+/* Golden light animation */
+
+@keyframes goldenFlash {
+
+    0% {
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 0.85;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Sparkle explosion animation */
+
+@keyframes sparkleBurst {
+
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.3);
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform: translate(
+            var(--move-x),
+            var(--move-y)
+        ) scale(0.5);
+    }
+}
+
+/* Home page entrance */
+
+body.home-reveal .hero-copy {
+    animation: magicalHomeReveal 1.3s ease-out both;
+}
+
+@keyframes magicalHomeReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+        filter: blur(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .magic-flash,
+    .transition-particle {
+        display: none;
+    }
+
+    .intro.active.magic-exit,
+    body.home-reveal .hero-copy {
+        animation: none;
+    }
+}
+/* Keep the home entrance visible after the intro fades. */
+body.home-reveal .hero-copy { animation-delay: .45s; }
+.intro[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { body.home-reveal .hero-copy { animation: none; } }
+/* =========================================
+   IMPROVED WEBSITE FONT SIZES
+========================================= */
+
+/* General website text */
+body {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Small golden headings */
+.eyebrow {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 3px;
+}
+
+/* Navigation links */
+nav a {
+    font-size: 16px;
+}
+
+/* Hero main heading */
+.hero-copy h2 {
+    font-size: clamp(42px, 5vw, 76px);
+    line-height: 1.3;
+}
+
+/* Hero description */
+.hero-copy p {
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+/* Section headings */
+.section h2 {
+    font-size: clamp(34px, 4vw, 52px);
+}
+
+/* Section descriptions */
+.section p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* Buttons */
+.button {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Service card titles */
+.service-body h3 {
+    font-size: 28px;
+}
+
+/* Service prices */
+.service-body strong {
+    font-size: 19px;
+}
+
+/* Service descriptions */
+.service-body p {
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Service links */
+.service-link {
+    font-size: 16px;
+}
+
+/* Booking form */
+#booking-form label {
+    font-size: 17px;
+}
+
+#booking-form input,
+#booking-form select,
+#booking-form textarea {
+    font-size: 16px;
+}
+
+/* Contact section */
+.contact-grid h3 {
+    font-size: 23px;
+}
+
+.contact-grid p {
+    font-size: 18px;
+}
+
+/* Footer */
+footer p,
+footer a,
+footer small {
+    font-size: 15px;
+}
+/* =========================================
+   SINHALA FONT SIZE IMPROVEMENTS
+========================================= */
+
+html[lang="si"] body {
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+html[lang="si"] .eyebrow {
+    font-size: 17px;
+    letter-spacing: 0;
+    line-height: 1.8;
+}
+
+html[lang="si"] .hero-copy h2 {
+    font-size: clamp(36px, 4.5vw, 68px);
+    line-height: 1.5;
+}
+
+html[lang="si"] .hero-copy p {
+    font-size: 20px;
+    line-height: 2;
+}
+
+html[lang="si"] .section h2 {
+    font-size: clamp(30px, 3.5vw, 48px);
+    line-height: 1.5;
+}
+
+html[lang="si"] .section p {
+    font-size: 19px;
+    line-height: 1.9;
+}
+
+html[lang="si"] .button {
+    font-size: 17px;
+}
+
+html[lang="si"] nav a {
+    font-size: 17px;
+}
+
+html[lang="si"] .service-body h3 {
+    font-size: 26px;
+}
+
+html[lang="si"] .service-body p {
+    font-size: 18px;
+}
+
+html[lang="si"] .service-link {
+    font-size: 17px;
+}
+/* =========================================
+   MOBILE FONT SIZES
+========================================= */
+
+@media (max-width: 768px) {
+
+    .eyebrow,
+    html[lang="si"] .eyebrow {
+        font-size: 14px;
+    }
+
+    .hero-copy h2,
+    html[lang="si"] .hero-copy h2 {
+        font-size: 36px;
+    }
+
+    .hero-copy p,
+    html[lang="si"] .hero-copy p {
+        font-size: 17px;
+    }
+
+    .section h2,
+    html[lang="si"] .section h2 {
+        font-size: 32px;
+    }
+
+    .section p,
+    html[lang="si"] .section p {
+        font-size: 16px;
+    }
+
+    .button,
+    html[lang="si"] .button {
+        font-size: 15px;
+    }
+}
+/* =========================================
+   LUXURY SALON NAME FONT
+========================================= */
+
+.salon-name,
+html[lang="si"] .salon-name,
+html[lang="en"] .salon-name {
+    font-family: 'Great Vibes', cursive !important;
+    font-size: clamp(42px, 5vw, 80px) !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    color: #d4af37;
+    display: inline-block;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+/* =========================================
+   LUXURY PHILOSOPHY SECTION
+========================================= */
+
+#about {
+    position: relative;
+    padding: 100px 6%;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(183, 138, 54, 0.09),
+            transparent 70%
+        );
+}
+
+/* Luxury Golden Frame */
+
+.philosophy-frame {
+    position: relative;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 65px 50px;
+    text-align: center;
+
+    border: 1px solid rgba(212, 175, 55, 0.4);
+
+    background: linear-gradient(
+        135deg,
+        rgba(212, 175, 55, 0.04),
+        rgba(0, 0, 0, 0.15),
+        rgba(212, 175, 55, 0.04)
+    );
+
+    box-shadow:
+        0 0 50px rgba(212, 175, 55, 0.05),
+        inset 0 0 40px rgba(212, 175, 55, 0.03);
+}
+
+/* Decorative Frame Corners */
+
+.philosophy-frame::before,
+.philosophy-frame::after {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 55px;
+    pointer-events: none;
+}
+
+.philosophy-frame::before {
+    top: -1px;
+    left: -1px;
+    border-top: 3px solid #e5c477;
+    border-left: 3px solid #e5c477;
+}
+
+.philosophy-frame::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 3px solid #e5c477;
+    border-right: 3px solid #e5c477;
+}
+
+/* Golden Ornament */
+
+.philosophy-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    color: #e5c477;
+    font-size: 45px;
+    margin-bottom: 20px;
+
+    animation: philosophyGlow 3s ease-in-out infinite;
+}
+
+.philosophy-ornament span {
+    width: 85px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        transparent
+    );
+}
+
+@keyframes philosophyGlow {
+    0%, 100% {
+        text-shadow: 0 0 8px rgba(212, 175, 55, 0.3);
+    }
+
+    50% {
+        text-shadow: 0 0 25px rgba(212, 175, 55, 0.8);
+    }
+}
+
+/* Small Golden Heading */
+
+#about .eyebrow {
+    display: block;
+    font-size: 17px;
+    letter-spacing: 5px;
+    color: #d9b66c;
+    margin-bottom: 20px;
+}
+
+/* Main Heading */
+
+#about h2 {
+    font-size: clamp(38px, 5vw, 70px);
+    line-height: 1.3;
+    margin: 15px 0 25px;
+}
+
+#about h2 em {
+    display: block;
+    color: #d9b66c;
+    font-weight: 400;
+}
+
+/* Elegant Tagline */
+
+#about .philosophy-tagline {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(28px, 4vw, 40px);
+    color: #e5c477;
+    line-height: 1.5;
+    margin: 20px auto;
+}
+
+/* Main Description */
+
+#about .philosophy-description {
+    max-width: 780px;
+    margin: 25px auto;
+    font-size: 19px;
+    line-height: 1.9;
+    color: #c9c1b5;
+}
+
+/* Golden Divider */
+
+.philosophy-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    color: #d4af37;
+    margin: 40px auto;
+}
+
+.philosophy-divider span {
+    width: 120px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        transparent
+    );
+}
+
+/* Beauty Features */
+
+.philosophy-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.philosophy-feature {
+    padding: 30px 20px;
+
+    border: 1px solid rgba(212, 175, 55, 0.18);
+
+    background: rgba(212, 175, 55, 0.025);
+
+    transition:
+        transform 0.4s ease,
+        border-color 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.philosophy-feature:hover {
+    transform: translateY(-8px);
+
+    border-color: #d4af37;
+
+    box-shadow:
+        0 10px 35px rgba(212, 175, 55, 0.12);
+}
+
+/* Feature Icons */
+
+.philosophy-icon {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0 auto 20px;
+
+    font-size: 38px;
+    color: #e5c477;
+
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 50%;
+
+    background: rgba(212, 175, 55, 0.05);
+}
+
+/* Feature Titles */
+
+.philosophy-feature h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    color: #e5c477;
+    margin: 15px 0;
+}
+
+/* Feature Descriptions */
+
+#about .philosophy-feature p {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #c9c1b5;
+    margin: 0;
+}
+
+/* Explore Services Button */
+
+.philosophy-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 16px 32px;
+    font-size: 17px;
+    transition: all 0.3s ease;
+}
+
+.philosophy-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+}
+/* =========================================
+   SINHALA PHILOSOPHY STYLES
+========================================= */
+
+html[lang="si"] #about .eyebrow {
+    font-size: 19px;
+    letter-spacing: 0;
+}
+
+html[lang="si"] #about h2 {
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.6;
+}
+
+html[lang="si"] #about .philosophy-tagline {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    font-size: 23px;
+    line-height: 1.8;
+}
+
+html[lang="si"] #about .philosophy-description {
+    font-size: 20px;
+    line-height: 2;
+}
+
+html[lang="si"] .philosophy-feature h3 {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    font-size: 22px;
+}
+
+html[lang="si"] #about .philosophy-feature p {
+    font-size: 17px;
+    line-height: 1.9;
+}
+/* =========================================
+   RESPONSIVE PHILOSOPHY SECTION
+========================================= */
+
+@media (max-width: 768px) {
+
+    #about {
+        padding: 60px 5%;
+    }
+
+    .philosophy-frame {
+        padding: 40px 20px;
+    }
+
+    .philosophy-features {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    #about h2 {
+        font-size: 38px;
+    }
+
+    #about .philosophy-description {
+        font-size: 17px;
+    }
+
+    .philosophy-ornament span {
+        width: 50px;
+    }
+
+    .philosophy-feature {
+        padding: 25px 15px;
+    }
+
+    html[lang="si"] #about h2 {
+        font-size: 30px;
+    }
+
+    html[lang="si"] #about .philosophy-description {
+        font-size: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .philosophy-ornament {
+        animation: none;
+    }
+
+    .philosophy-feature,
+    .philosophy-button {
+        transition: none;
+    }
+}
+
+/* =========================================
+   LUXURY PHILOSOPHY - HORIZONTAL FEATURES
+========================================= */
+
+#about .philosophy-frame {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+#about .philosophy-features {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 25px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 45px auto;
+}
+
+/* Individual Feature Cards */
+
+#about .philosophy-feature {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+    min-width: 0;
+    min-height: 230px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(212, 175, 55, 0.07),
+        rgba(255, 255, 255, 0.01)
+    );
+
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 8px;
+
+    text-align: center;
+
+    transition: transform 0.4s ease,
+                border-color 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+/* Golden Icons */
+
+#about .philosophy-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+
+    font-size: 32px;
+    color: #e6c477;
+
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50%;
+
+    background: rgba(212, 175, 55, 0.05);
+}
+
+/* Feature Headings */
+
+#about .philosophy-feature h3 {
+    font-size: clamp(20px, 2vw, 27px);
+    font-weight: 500;
+    color: #e6c477;
+    margin: 0 0 12px;
+}
+
+/* Feature Descriptions */
+
+#about .philosophy-feature p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #c5bfb5;
+    margin: 0;
+    max-width: 260px;
+}
+
+/* Luxury Hover Effect */
+
+#about .philosophy-feature:hover {
+    transform: translateY(-7px);
+    border-color: #d4af37;
+    box-shadow: 0 10px 35px rgba(212, 175, 55, 0.12);
+}
+
+/* Sinhala Font */
+
+html[lang="si"] #about .philosophy-feature h3 {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    font-size: 21px;
+}
+
+html[lang="si"] #about .philosophy-feature p {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    font-size: 15px;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 650px) {
+
+    #about .philosophy-features {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin: 30px auto;
+    }
+
+    #about .philosophy-feature {
+        min-height: 190px;
+        padding: 25px 15px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #about .philosophy-feature {
+        transition: none;
+    }
+
+    #about .philosophy-feature:hover {
+        transform: none;
+    }
+}
+/* =========================================
+   LUXURY ABOUT SECTION
+========================================= */
+
+#about .about-description {
+    max-width: 900px;
+    margin: 25px auto;
+    font-size: 19px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+
+/* =========================================
+   GOLDEN DIVIDER
+========================================= */
+
+#about .about-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 35px auto 45px;
+}
+
+#about .about-divider span {
+    width: 100px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #d4af37,
+        transparent
+    );
+}
+
+#about .about-divider i {
+    color: #e8c66d;
+    font-size: 22px;
+    font-style: normal;
+}
+
+
+/* =========================================
+   THREE CARDS IN A HORIZONTAL ROW
+========================================= */
+
+#about .about-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+    max-width: 1350px;
+    margin: 40px auto 0;
+}
+
+
+/* =========================================
+   LUXURY FEATURE CARDS
+========================================= */
+
+#about .feature-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-height: 300px;
+    padding: 40px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: #17130e;
+
+    border: 1px solid rgba(212, 175, 55, 0.65);
+    border-radius: 16px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+
+/* =========================================
+   BACKGROUND IMAGES
+========================================= */
+
+#about .expert-care {
+    --feature-image: url("../images/expert-care.jpg");
+}
+
+#about .timeless-beauty {
+    --feature-image: url("../images/timeless-beauty.jpg");
+}
+
+#about .personal-touch {
+    --feature-image: url("../images/personal-touch.jpg");
+}
+
+
+/* Image Layer */
+
+#about .feature-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image: var(--feature-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: transform 0.7s ease;
+}
+
+
+/* Dark Overlay */
+
+#about .feature-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.40) 0%,
+        rgba(0, 0, 0, 0.65) 50%,
+        rgba(0, 0, 0, 0.92) 100%
+    );
+
+    transition: opacity 0.4s ease;
+}
+
+
+/* =========================================
+   GOLDEN ICONS
+========================================= */
+
+#about .feature-icon {
+    width: 80px;
+    height: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 24px;
+
+    border: 1px solid #d4af37;
+    border-radius: 50%;
+
+    background: rgba(0, 0, 0, 0.45);
+
+    color: #f4d78b;
+    font-size: 36px;
+
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.12);
+
+    transition: all 0.4s ease;
+}
+
+
+/* =========================================
+   FEATURE CARD TEXT
+========================================= */
+
+#about .feature-card h3 {
+    margin: 0 0 15px;
+
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 34px;
+    font-weight: 600;
+
+    color: #f4d78b;
+
+    text-shadow: 0 3px 12px rgba(0, 0, 0, 0.8);
+}
+
+#about .feature-card p {
+    margin: 0;
+
+    font-size: 16px;
+    line-height: 1.7;
+
+    color: #f5eee2;
+
+    text-shadow: 0 2px 8px #000;
+}
+
+
+/* =========================================
+   HOVER ANIMATIONS
+========================================= */
+
+#about .feature-card:hover {
+    transform: translateY(-10px);
+
+    border-color: #ffe6a1;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(212, 175, 55, 0.25);
+}
+
+#about .feature-card:hover::before {
+    transform: scale(1.12);
+}
+
+#about .feature-card:hover .feature-icon {
+    background: #d4af37;
+    color: #111;
+
+    transform: scale(1.08);
+
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+}
+
+
+/* =========================================
+   SINHALA FONT SUPPORT
+========================================= */
+
+html[lang="si"] #about .feature-card h3 {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    font-size: 25px;
+    line-height: 1.6;
+}
+
+html[lang="si"] #about .feature-card p {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+
+    #about .about-features {
+        gap: 15px;
+    }
+
+    #about .feature-card {
+        padding: 30px 15px;
+        min-height: 280px;
+    }
+
+    #about .feature-card h3 {
+        font-size: 27px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    #about .about-features {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    #about .feature-card {
+        min-height: 280px;
+    }
+
+    #about .feature-card h3 {
+        font-size: 32px;
+    }
+
+    #about .about-description {
+        font-size: 16px;
+    }
+
+}
+
+
+/* Reduced Motion Support */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #about .feature-card,
+    #about .feature-card::before,
+    #about .feature-icon {
+        transition: none;
+    }
+
+    #about .feature-card:hover,
+    #about .feature-card:hover::before,
+    #about .feature-card:hover .feature-icon {
+        transform: none;
+    }
+
+}
+/* =========================================
+   PHILOSOPHY CARD HIGHLIGHTED HEADINGS
+========================================= */
+
+#about .philosophy-feature h3 {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: 32px !important;
+    font-weight: 700 !important;
+    color: #ffe19a !important;
+    letter-spacing: 0.8px;
+    line-height: 1.3;
+    margin-bottom: 18px;
+
+    text-shadow:
+        0 2px 5px #000,
+        0 0 12px rgba(255, 215, 128, 0.6);
+
+    position: relative;
+    z-index: 2;
+}
+
+/* Golden underline */
+
+#about .philosophy-feature h3::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 2px;
+    margin: 12px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffd700,
+        transparent
+    );
+}
+
+/* Sinhala headings */
+
+html[lang="si"] #about .philosophy-feature h3 {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+}
+
+/* Highlight on hover */
+
+#about .philosophy-feature:hover h3 {
+    color: #fff0b5 !important;
+
+    text-shadow:
+        0 2px 5px #000,
+        0 0 20px rgba(255, 215, 128, 0.9);
+}
+/* =========================================
+   PHILOSOPHY CARDS - FINAL TEXT STYLING
+========================================= */
+
+#about .philosophy-features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+}
+
+#about .philosophy-feature {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center;
+    align-items: center;
+    min-height: 300px;
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Golden bold headings */
+
+#about .philosophy-feature h3 {
+    display: block !important;
+    font-family: Georgia, serif;
+    font-size: 34px !important;
+    font-weight: 1000 !important;
+    color: #ffdf85 !important;
+    line-height: 1.4;
+    margin: 0 0 18px !important;
+    text-shadow: 2px 3px 8px #000;
+}
+
+/* White bold descriptions */
+
+#about .philosophy-feature p {
+    display: block !important;
+    font-size: 19px !important;
+    font-weight: 700 !important;
+    color: #ffffff !important;
+    line-height: 1.7;
+    margin: 0 !important;
+    text-shadow: 2px 2px 8px #000;
+}
+
+/* Sinhala headings */
+
+html[lang="si"] #about .philosophy-feature h3 {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    font-size: 28px !important;
+    font-weight: 900 !important;
+}
+
+/* Sinhala descriptions */
+
+html[lang="si"] #about .philosophy-feature p {
+    font-family: "Noto Sans Sinhala", sans-serif;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 768px) {
+
+    #about .philosophy-features {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* =========================================
+   FLOATING WHATSAPP BUTTON
+========================================= */
+
+#whatsapp-button {
+    position: fixed !important;
+
+    bottom: 25px !important;
+    right: 25px !important;
+
+    width: 60px !important;
+    height: 60px !important;
+
+    min-width: 60px;
+    min-height: 60px;
+
+    background: #25D366 !important;
+    color: #ffffff !important;
+
+    border-radius: 50% !important;
+
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    text-decoration: none !important;
+
+    z-index: 99999;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 25px rgba(37, 211, 102, 0.4);
+
+    transition: transform 0.3s ease,
+                background 0.3s ease;
+
+    animation: whatsappPulse 2s infinite;
+}
+
+
+/* =========================================
+   WHATSAPP SVG ICON
+========================================= */
+
+#whatsapp-button svg {
+    position: static !important;
+
+    width: 34px !important;
+    height: 34px !important;
+
+    max-width: 34px !important;
+    max-height: 34px !important;
+
+    display: block !important;
+
+    flex-shrink: 0;
+
+    fill: #ffffff !important;
+}
+
+
+/* =========================================
+   HOVER EFFECT
+========================================= */
+
+#whatsapp-button:hover {
+    transform: scale(1.1);
+
+    background: #20ba59 !important;
+}
+
+#whatsapp-button:focus-visible {
+    outline: 3px solid #ffe6a1;
+    outline-offset: 4px;
+}
+
+
+/* =========================================
+   WHATSAPP TOOLTIP
+========================================= */
+
+#whatsapp-button .whatsapp-tooltip {
+    position: absolute;
+
+    right: 75px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    background: #ffffff;
+    color: #222222;
+
+    padding: 10px 15px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    opacity: 0;
+    visibility: hidden;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+    transition: opacity 0.3s ease,
+                visibility 0.3s ease;
+}
+
+
+/* Tooltip Arrow */
+
+#whatsapp-button .whatsapp-tooltip::after {
+    content: "";
+
+    position: absolute;
+
+    right: -6px;
+    top: 50%;
+
+    width: 12px;
+    height: 12px;
+
+    background: #ffffff;
+
+    transform: translateY(-50%) rotate(45deg);
+}
+
+
+/* Show Tooltip */
+
+#whatsapp-button:hover .whatsapp-tooltip,
+#whatsapp-button:focus-visible .whatsapp-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================================
+   SINHALA TOOLTIP FONT
+========================================= */
+
+html[lang="si"] #whatsapp-button .whatsapp-tooltip {
+    font-family: "Noto Sans Sinhala", sans-serif;
+
+    font-size: 13px;
+}
+
+
+/* =========================================
+   WHATSAPP PULSE ANIMATION
+========================================= */
+
+@keyframes whatsappPulse {
+
+    0% {
+        box-shadow: 0 0 0 0
+        rgba(37, 211, 102, 0.6);
+    }
+
+    70% {
+        box-shadow: 0 0 0 15px
+        rgba(37, 211, 102, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0
+        rgba(37, 211, 102, 0);
+    }
+}
+
+
+/* =========================================
+   HIDE WHATSAPP DURING MAGICAL INTRODUCTION
+========================================= */
+
+body:has(#intro:not([hidden])) #whatsapp-button,
+body:has(#intro.active) #whatsapp-button,
+body:has(#intro.magic-exit) #whatsapp-button {
+
+    display: none !important;
+
+    opacity: 0 !important;
+
+    visibility: hidden !important;
+
+    pointer-events: none !important;
+
+    animation: none !important;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+
+    #whatsapp-button {
+        width: 52px !important;
+        height: 52px !important;
+
+        min-width: 52px;
+        min-height: 52px;
+
+        bottom: 18px !important;
+        right: 18px !important;
+    }
+
+    #whatsapp-button svg {
+        width: 30px !important;
+        height: 30px !important;
+
+        max-width: 30px !important;
+        max-height: 30px !important;
+    }
+
+    #whatsapp-button .whatsapp-tooltip {
+        display: none;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #whatsapp-button {
+        animation: none;
+        transition: none;
+    }
+}
+/* =========================================
+   CENTER BOOKING SECTION CONTENT
+========================================= */
+
+#booking > div:first-child {
+    width: 100%;
+    text-align: center;
+    align-self: center;
+    justify-self: center;
+}
+
+/* Small Golden Heading */
+
+#booking .eyebrow {
+    display: block;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Main Booking Heading */
+
+#booking h2 {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Booking Description */
+
+#booking > div:first-child > p {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 25px;
+    line-height: 1.8;
+}
+
+/* Appointment Notice */
+
+#booking .notice {
+    text-align: center;
+
+    border-left: none;
+    border-top: 1px solid #d4af37;
+    border-bottom: 1px solid #d4af37;
+
+    padding: 20px;
+
+    max-width: 650px;
+    margin: 25px auto;
+
+    line-height: 1.8;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    #booking > div:first-child {
+        padding: 15px;
+    }
+
+    #booking h2 {
+        font-size: 36px;
+    }
+
+    #booking .notice {
+        padding: 15px;
+        font-size: 15px;
+    }
+}
